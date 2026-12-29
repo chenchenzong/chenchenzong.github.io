@@ -6,6 +6,6 @@ en:
   about: "<p>I am a Lecturer in the College of Computer and Software at <a href=\"https://www.hhu.edu.cn/\">Hohai University</a>, Nanjing, China.</p><p>Before joining Hohai University, I pursued my doctoral studies at <a href=\"https://www.nuaa.edu.cn/\">Nanjing University of Aeronautics and Astronautics (NUAA)</a> under the supervision of <a href=\"https://parnec.nuaa.edu.cn/huangsj/\">Prof. Sheng-Jun Huang</a>. I also earned my bachelor&rsquo;s degree from NUAA in 2021.</p>"
   research: "<p>My research focuses on weakly supervised learning, with a particular emphasis on active learning. I study how to apply active learning in complex, open-world environments, including settings with unseen classes, noisy labels, or data distributed across federated clients. I am also interested in using large language models to assist with data annotation.</p><p>If you are a student interested in these topics, please <a href=\"mailto:chenchenzong@hhu.edu.cn\">email me</a> with a research question you would like to explore. I also welcome inquiries about research collaborations.</p>"
 zh:
-  address: "河海大学江宁校区勤学楼 4316 室"
+  address: "<span>河海大学江宁校区</span><span>勤学楼 4316 室</span>"
   about: "<p>我现任<a href=\"https://www.hhu.edu.cn/\">河海大学</a>计算机与软件学院讲师。此前，我在南京航空航天大学攻读博士学位，师从黄圣君教授。2021 年，我在南京航空航天大学获得学士学位。</p>"
   research: "<p>我主要研究弱监督学习，尤其关注主动学习。我研究如何将主动学习应用于复杂的开放环境，例如模型遇到训练时未见过的类别、数据标签存在错误，或数据分散在参与联邦学习的多个客户端。我也对利用大语言模型辅助数据标注感兴趣。</p><p>欢迎感兴趣的同学<a href=\"mailto:chenchenzong@hhu.edu.cn\">给我发邮件</a>，聊聊你想探索的问题。也欢迎同行联系我开展研究合作。</p>"
