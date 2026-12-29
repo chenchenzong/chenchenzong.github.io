@@ -1,3 +1,10 @@
+{% if page.zh %}
+      {% assign bio = site.data.profile.zh %}
+      {% assign publications_path = "/zh/publications/" %}
+    {% else %}
+      {% assign bio = site.data.profile.en %}
+      {% assign publications_path = "/publications/" %}
+    {% endif %}
 
 <section class="hero">
   <div class="hero-copy">
