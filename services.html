@@ -1,15 +1,8 @@
 ---
 layout: default
-title: Services & Honors
+title: Academic Service
 permalink: /services/
-description: Academic service, teaching, and honors of Chen-Chen Zong.
+zh: false
+alternate: /zh/services/
 ---
-<div class="service-grid">
-  {% for group in site.data.services %}
-    <section class="service-card">
-      <h2>{{ group.title }}</h2>
-      <ul>{% for item in group.items %}<li>{{ item }}</li>{% endfor %}</ul>
-    </section>
-  {% endfor %}
-</div>
-
+{% include services-content.html %}

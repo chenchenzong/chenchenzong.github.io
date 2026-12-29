@@ -1,3 +1,4 @@
+const zh = document.documentElement.lang === "zh-CN";
 const themeButton = document.querySelector('.theme-toggle');
 const themes = ['auto', 'light', 'dark'];
 
@@ -14,17 +15,20 @@ newsToggle?.addEventListener('click', () => {
   const expanded = newsToggle.getAttribute('aria-expanded') === 'true';
   document.querySelectorAll('.news-extra').forEach((item) => { item.hidden = expanded; });
   newsToggle.setAttribute('aria-expanded', String(!expanded));
-  newsToggle.textContent = expanded ? 'Show all' : 'Show less';
+  newsToggle.textContent = expanded ? (zh ? '展开全部' : 'Show all') : (zh ? '收起' : 'Show less');
 });
 
+function normalize(text) {
+  return text.toLowerCase().replace(/chen[- ]?chen zong|宗辰辰/g, "chenchen zong");
+}
 const search = document.querySelector('#publication-search');
 search?.addEventListener('input', () => {
-  const query = search.value.trim().toLowerCase();
+  const query = normalize(search.value.trim());
   const publications = [...document.querySelectorAll('.all-publications .publication')];
   let visibleCount = 0;
 
   publications.forEach((publication) => {
-    const visible = publication.textContent.toLowerCase().includes(query);
+    const visible = normalize(publication.textContent).includes(query);
     publication.hidden = !visible;
     if (visible) visibleCount += 1;
   });

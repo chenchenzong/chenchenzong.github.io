@@ -1,10 +1,11 @@
 <header class="site-header">
   <div class="container nav-wrap">
-    <a class="site-name" href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a>
+    <a class="site-name" href="{% if page.zh %}/zh/{% else %}/{% endif %}">{% if page.zh %}宗辰辰{% else %}Chen-Chen Zong{% endif %}</a>
     <nav aria-label="Primary navigation">
-      <a {% if page.url == '/' %}aria-current="page"{% endif %} href="{{ '/' | relative_url }}">About</a>
-      <a {% if page.url contains '/publications' %}aria-current="page"{% endif %} href="{{ '/publications/' | relative_url }}">Publications</a>
-      <a {% if page.url contains '/services' %}aria-current="page"{% endif %} href="{{ '/services/' | relative_url }}">Services &amp; Honors</a>
+      <a {% if page.url == '/' or page.url == '/zh/' %}aria-current="page"{% endif %} href="{% if page.zh %}/zh/{% else %}/{% endif %}">{% if page.zh %}首页{% else %}About{% endif %}</a>
+      <a {% if page.url contains '/publications' %}aria-current="page"{% endif %} href="{{ publications_path }}">{% if page.zh %}论文列表{% else %}Publications{% endif %}</a>
+      <a {% if page.url contains '/services' %}aria-current="page"{% endif %} href="{% if page.zh %}/zh/services/{% else %}/services/{% endif %}">{% if page.zh %}学术服务{% else %}Academic Service{% endif %}</a>
+      <a href="{{ page.alternate | default: '/zh/' }}">{% if page.zh %}English{% else %}中文{% endif %}</a>
       <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
     </nav>
   </div>

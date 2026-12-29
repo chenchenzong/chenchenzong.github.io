@@ -1,0 +1,43 @@
+
+<section class="hero">
+  <div class="hero-copy">
+    <h1>{% if page.zh %}宗辰辰{% else %}Chen-Chen Zong{% endif %}</h1>
+    <a class="email" href="mailto:{{ site.data.profile.email }}">{{ site.data.profile.email }}</a>
+    <div class="prose">
+      <h2>{% if page.zh %}个人简介{% else %}About Me{% endif %}</h2>
+      {{ bio.about }}
+      <h2>{% if page.zh %}研究方向{% else %}Research Interests{% endif %}</h2>
+      {{ bio.research }}
+    </div>
+  </div>
+  <aside class="profile-card">
+    <img src="{{ site.data.profile.photo | relative_url }}" alt="Portrait of {{ site.data.profile.name }}">
+    <address>{{ bio.address }}</address>
+  </aside>
+</section>
+
+<section class="section-block" aria-labelledby="news-title">
+  <div class="section-heading">
+    <h2 id="news-title">{% if page.zh %}最新动态{% else %}News{% endif %}</h2>
+    <button class="quiet-button news-toggle" type="button" aria-expanded="false">{% if page.zh %}展开全部{% else %}Show all{% endif %}</button>
+  </div>
+  <ol class="news-list">
+    {% for item in site.data.news %}
+      <li{% if forloop.index > 7 %} class="news-extra" hidden{% endif %}>
+        <time datetime="{{ item.date }}">{{ item.date | date: '%b %d, %Y' }}</time>
+        <span>{% if page.zh %}{{ item.zh | default: item.text }}{% else %}{{ item.text }}{% endif %}</span>
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="section-block" aria-labelledby="selected-title">
+  <div class="section-heading">
+    <h2 id="selected-title">{% if page.zh %}精选论文{% else %}Selected Publications{% endif %}</h2>
+    <a href="{{ publications_path | relative_url }}">{% if page.zh %}全部论文{% else %}View all{% endif %}</a>
+  </div>
+  <div class="publication-list">
+    {% for item in site.data.publications %}{% if item.selected %}{% include publication.html item=item %}{% endif %}{% endfor %}
+  </div>
+</section>
+

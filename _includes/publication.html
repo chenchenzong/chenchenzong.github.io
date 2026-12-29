@@ -7,8 +7,8 @@
     <p class="authors">{{ item.authors | replace: 'Chen-Chen Zong', '<strong>Chen-Chen Zong</strong>' | replace: 'Chenchen Zong', '<strong>Chenchen Zong</strong>' }}</p>
     <p class="venue">{{ item.venue }}, {{ item.year }}</p>
     <p class="paper-links">
-      {% if item.pdf %}<a href="{{ item.pdf | escape }}">PDF</a>{% endif %}
-      {% if item.code %}<a href="{{ item.code | escape }}">Code</a>{% endif %}
+      {% if item.pdf %}<a href="{{ item.pdf | escape }}">{% if page.zh %}论文{% else %}Paper{% endif %}</a>{% endif %}
+      {% if item.code %}<a href="{{ item.code | escape }}">{% if page.zh %}代码{% else %}Code{% endif %}</a>{% endif %}
     </p>
   </div>
 </article>
