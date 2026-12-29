@@ -102,7 +102,10 @@ h1 { margin: 0; font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.08; letter-
 .section-heading h2 { margin: 0; font-size: 1.65rem; }
 .news-list { margin: 0; padding: 0; list-style: none; }
 .news-list li { display: grid; grid-template-columns: 116px 1fr; gap: 18px; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--line), transparent 45%); }
-.news-list time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.news-list time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.9rem; white-space: nowrap; }
+@media (min-width: 521px) {
+  :lang(zh).news-list li { grid-template-columns: 8.5rem minmax(0, 1fr); }
+}
 
 .publication-list { display: grid; gap: 2px; }
 .publication { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; min-height: 172px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: center; }
