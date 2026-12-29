@@ -31,7 +31,7 @@
   <ol class="news-list">
     {% for item in site.data.news %}
       <li{% if forloop.index > 7 %} class="news-extra" hidden{% endif %}>
-        <time datetime="{{ item.date }}">{{ item.date | date: '%b %d, %Y' }}</time>
+        <time datetime="{{ item.date }}">{% if page.zh %}{{ item.date | date: '%Y年%-m月%-d日' }}{% else %}{{ item.date | date: '%b %d, %Y' }}{% endif %}</time>
         <span>{% if page.zh %}{{ item.zh | default: item.text }}{% else %}{{ item.text }}{% endif %}</span>
       </li>
     {% endfor %}
